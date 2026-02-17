@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('house_facilities', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('house_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('facility_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('house_id')->constrained('houses');
+            $table->foreignId('facility_id')->constrained('facilities');
             $table->timestamps();
         });
     }

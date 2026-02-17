@@ -4,8 +4,12 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
+use App\Traits\BaseModelSoftDeleteDefault;
+
 return new class extends Migration
 {
+    use BaseModelSoftDeleteDefault;
+
     /**
      * Run the migrations.
      */
@@ -13,11 +17,11 @@ return new class extends Migration
     {
         Schema::create('interests', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('house_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('bank_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('house_id')->constrained('houses');
+            $table->foreignId('bank_id')->constrained('banks');
             $table->integer('interest');
             $table->integer('duration');
-            $table->timestamps();
+            $this->base($table);
         });
     }
 

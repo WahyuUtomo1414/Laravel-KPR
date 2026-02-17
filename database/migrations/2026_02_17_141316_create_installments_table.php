@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('installments', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('mortgage_request_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('mortgage_request_id')->constrained('mortgage_requests');
             $table->integer('no_of_payment');
             $table->integer('total_tax_amount');
             $table->integer('grand_total_amount');

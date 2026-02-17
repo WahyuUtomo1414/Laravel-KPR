@@ -13,10 +13,10 @@ return new class extends Migration
     {
         Schema::create('mortgage_requests', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->foreignId('house_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users');
+            $table->foreignId('house_id')->constrained('houses');
             $table->integer('duration');
-            $table->foreignId('interest_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('interest_id')->constrained('interests');
             $table->integer('house_price');
             $table->string('bank_name');
             $table->integer('interest');
