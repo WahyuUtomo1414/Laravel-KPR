@@ -2,8 +2,10 @@
 
 namespace App\Filament\Resources\Banks\Schemas;
 
+use App\Filament\Columns\AuditColumns;
 use App\Models\Bank;
 use Filament\Infolists\Components\IconEntry;
+use Filament\Infolists\Components\ImageEntry;
 use Filament\Infolists\Components\TextEntry;
 use Filament\Schemas\Schema;
 
@@ -14,18 +16,9 @@ class BankInfolist
         return $schema
             ->components([
                 TextEntry::make('name'),
-                TextEntry::make('photo'),
+                ImageEntry::make('photo')->disk('public'),
                 IconEntry::make('active')
                     ->boolean(),
-                TextEntry::make('created_by')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('updated_by')
-                    ->numeric()
-                    ->placeholder('-'),
-                TextEntry::make('deleted_by')
-                    ->numeric()
-                    ->placeholder('-'),
                 TextEntry::make('created_at')
                     ->dateTime()
                     ->placeholder('-'),
